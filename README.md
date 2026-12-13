@@ -1,6 +1,6 @@
 # FDigital Plataforma: e-commerce + PDV multi-loja
 
-> Plataforma que eu projetei e desenvolvi sozinho, em produção numa distribuidora de bebidas.
+> Plataforma que eu projetei e desenvolvi sozinho, em produção na [Dudu Bebidas](https://dudubebidas.fdigitalbr.com.br).
 > O código-fonte é privado. Este repositório mostra a arquitetura, as telas e alguns trechos do código.
 
 ## O problema
@@ -20,31 +20,7 @@ Tudo isso roda sobre **um único banco multi-loja**: cada loja tem seus dados is
 
 ## Arquitetura
 
-```mermaid
-flowchart LR
-  subgraph Clientes
-    S[Site da loja<br/>React + Vite]
-    A[Painel admin]
-    E[App do entregador]
-    P[PDV desktop<br/>Tauri + React]
-  end
-
-  subgraph Supabase
-    DB[(Postgres<br/>RLS por loja)]
-    RT[Realtime]
-    EF[Edge Functions<br/>Deno]
-    ST[Storage<br/>atualizações do PDV]
-  end
-
-  S & A & E -->|Vercel| DB
-  P --> DB
-  S & A & E & P <--> RT
-  S -->|criar pedido| EF
-  P -->|venda| EF
-  EF --> PAY[Gateway de pagamento]
-  EF --> WA[WhatsApp Cloud API]
-  P -.->|auto-update assinado| ST
-```
+![Arquitetura](docs/arquitetura.png)
 
 **Decisões principais:**
 - **O preço nunca vem do navegador.** Total, frete, desconto e taxa do cartão são recalculados no servidor (edge function) a partir do banco.
@@ -71,9 +47,22 @@ Cada mudança no banco passa primeiro por um **ambiente de teste separado**, com
 ## Telas
 
 <!-- Use só a loja de teste nas imagens, nunca dados reais -->
-| Site | Admin |
+| Site da loja | Painel admin |
 |---|---|
 | ![Site](docs/site.png) | ![Admin](docs/admin.png) |
+| Catálogo da loja em produção | Pedidos ao vivo |
+
+**PDV desktop**
+
+| Venda no balcão | Relatórios |
+|---|---|
+| ![PDV: venda](docs/pdv-venda.png) | ![PDV: relatórios](docs/pdv-relatorios.png) |
+| Carrinho com pagamento em Pix | Visão geral do mês |
+
+| Produtos | Estoque |
+|---|---|
+| ![PDV: produtos](docs/pdv-produtos.png) | ![PDV: estoque](docs/pdv-estoque.png) |
+| Preço, custo e margem | Movimentação de estoque |
 
 ## Trechos do código
 
