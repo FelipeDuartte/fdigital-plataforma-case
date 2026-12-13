@@ -101,4 +101,4 @@ create policy "products_public_read" on public.products
 
 ## Contato
 
-**Felipe Duarte** · [LinkedIn](https://www.linkedin.com/in/SEU-PERFIL) · [GitHub](https://github.com/FelipeDuartte)
+**Felipe Duarte** · [LinkedIn](https://www.linkedin.com/in/felipe-duarte-521628364/) · [GitHub](https://github.com/FelipeDuartte)
